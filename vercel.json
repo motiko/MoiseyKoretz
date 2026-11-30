@@ -4,6 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
+  "ignoreCommand": "node scripts/vercel-ignore.mjs",
   "headers": [
     {
       "source": "/(.*)",
