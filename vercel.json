@@ -44,6 +44,20 @@
   "redirects": [
     { "source": "/:path(.*)", "has": [{ "type": "host", "value": "moisey-koretz.vercel.app" }], "destination": "https://moisey.koretz.space/:path", "statusCode": 301 },
     { "source": "/pages/%D0%B4%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%B4%D0%B0%D0%B2%D0%B8%D0%B4%D0%B0%D0%BB%D0%B0%D0%BD%D0%B4%D0%B0%D1%83.html", "destination": "/pages/%D0%B4%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%BB%D0%B4%D0%BB%D0%B0%D0%BD%D0%B4%D0%B0%D1%833%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B01938.html", "permanent": true },
-    { "source": "/pages/допросдавидаландау.html", "destination": "/pages/%D0%B4%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%BB%D0%B4%D0%BB%D0%B0%D0%BD%D0%B4%D0%B0%D1%833%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B01938.html", "permanent": true }
+    { "source": "/pages/допросдавидаландау.html", "destination": "/pages/%D0%B4%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%BB%D0%B4%D0%BB%D0%B0%D0%BD%D0%B4%D0%B0%D1%833%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B01938.html", "permanent": true },
+    { "source": "/pages/%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B0.html", "destination": "/pages/pisma_main.html", "permanent": true },
+    { "source": "/pages/письма.html", "destination": "/pages/pisma_main.html", "permanent": true },
+    { "source": "/en/pages/%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B0.html", "destination": "/en/pages/pisma_main.html", "permanent": true },
+    { "source": "/en/pages/письма.html", "destination": "/en/pages/pisma_main.html", "permanent": true },
+    { "source": "/he/pages/%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%B0.html", "destination": "/he/pages/pisma_main.html", "permanent": true },
+    { "source": "/he/pages/письма.html", "destination": "/he/pages/pisma_main.html", "permanent": true },
+    { "source": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/стихи.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/творчество.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5%D1%81%D0%B5%D0%BB%D0%BE.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/солнцесело.html", "destination": "/pages/%D1%81%D1%82%D0%B8%D1%85%D0%B8%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D1%85%D0%BB%D0%B5%D1%82.html", "permanent": true },
+    { "source": "/pages/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.html", "destination": "/pages/ufti2.html", "permanent": true },
+    { "source": "/pages/постановление.html", "destination": "/pages/ufti2.html", "permanent": true }
   ]
 }

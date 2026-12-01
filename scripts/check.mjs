@@ -1,5 +1,5 @@
 // Checks the built site in _site: every local link, image and #anchor resolves,
-// every page has a title and description, no page is orphaned, and every inline script is allowed by the CSP.
+// every page has a unique title and description, no page is orphaned, and every inline script is allowed by the CSP.
 // srcset candidates count as images.
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -49,6 +49,19 @@ for (const [file, doc] of docs) {
     } else if (docs.has(dest)) {
       links.get(file).add(dest);
     }
+  }
+}
+
+// Search engines treat pages with the same title or description as near-duplicates, so each must be unique.
+for (const what of ["title", 'meta[name="description"]']) {
+  const seenText = new Map();
+  for (const [file, doc] of docs) {
+    const el = doc.querySelector(what);
+    const text = (what === "title" ? el?.text : el?.getAttribute("content"))?.trim();
+    if (!text) continue;
+    const first = seenText.get(text);
+    if (first) problems.push(`${path.relative(site, file)}: same ${what === "title" ? "title" : "description"} as ${path.relative(site, first)}`);
+    else seenText.set(text, file);
   }
 }
 
