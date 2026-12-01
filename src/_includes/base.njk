@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" data-scheme="dark">
   {#- applyTheme("light" | "dark" | ""): sets <html data-theme> and points the theme-color metas at it ("" follows the device). Runs before first paint with the saved choice. #}
   <script>(function(){function a(t){var r=document.documentElement;if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var s=m.getAttribute("data-scheme");m.media=t?(s==t?"all":"not all"):"(prefers-color-scheme: "+s+")";});}window.applyTheme=a;try{var t=localStorage.getItem("theme");if(t=="light"||t=="dark")a(t);}catch(e){}})();</script>
-  <title>{{ title | safe }}</title>
+  {#- The person's name after the page title tells search results which archive a letter or document belongs to. #}
+  <title>{{ title | safe }}{% if not isHome %} — {{ L.name }}{% endif %}</title>
   <meta name="description" content="{{ description | safe }}">
 {%- if noindex %}
   <meta name="robots" content="noindex">
