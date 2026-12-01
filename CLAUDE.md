@@ -11,7 +11,7 @@ A family memorial site about Моисей Абрамович Корец (1908–
 - `npm run build`: build into `_site/`.
 - `npm test`: build, then run `scripts/check.mjs`. The check fails on:
   - a broken local link, image, `srcset` entry or `#anchor`;
-  - an empty title or description;
+  - an empty or duplicate title or description;
   - a page not reachable by links from the home page (except `404.html`); the en/he pages are reached through the language switcher;
   - an inline `<script>` whose sha256 hash is missing from the Content-Security-Policy in `vercel.json`. `base.njk` has two: the theme script in `<head>` and the header script. If you edit either, put the new hash (printed by the failure) into `vercel.json` in place of the old one.
 
@@ -54,6 +54,7 @@ All links except those on the 404 page are relative (`../site.css`, `камер�
 ## Translations
 
 - `src/en/` and `src/he/` mirror the Russian tree: `src/en/index.html` and `src/en/pages/<same file name>.html` are published at `en/index.html` and `en/pages/<same file name>.html` (likewise `he/`). Every Russian page has a copy in both languages, at the same file name.
+- The layout appends ` — <person's name>` (`name` in `languages.json`) to every page title except the home page, so front matter `title` stays the bare page name.
 - A translated page has the same front matter as its Russian page (`title`, `description`, `section`, `mainClass`; `headStyle` on the home page), translated, and its body is the translated inner HTML of `<main>`.
 - Their defaults (`lang`, layout, permalink, relative paths, skip link label) come from `src/en/en.11tydata.js` (home) and `src/en/pages/pages.11tydata.js` (pages), likewise for `he`. The layout sets `<html lang>` and, for Hebrew, `dir="rtl"`.
 - Page links in the bodies (`камера104.html`, `pages/x.html` on home) are the same as in Russian and work as is. Asset links (`../images/…`, `images/…`) are also written as in Russian, i.e. relative to the Russian location; the `translated-asset-paths` transform in `lib/i18n.js` adds one `../` to every relative non-`.html` `src`, `href` and `srcset` inside `<main>` of en/he pages. Write bodies as if they were in the Russian location.
@@ -84,7 +85,7 @@ Body conventions by `mainClass`:
 
 ## Neighbour links
 
-Pages in a sequence (poems in Творчество, letters, chapters) end with `<p class="continue neighbors"><a href="prev.html">Prev</a><a class="next" href="next.html">Next</a></p>`, written by hand in the body. When you remove, add or reorder a page, also fix the neighbour links on the pages before and after it. Also update the index page that lists it: `стихиразныхлет.html` (years as `h2.year`, poems in `ul.toc`), `pisma_main.html` for the letters, or `документы.html`. Letters also carry an «К оглавлению» link between prev and next.
+Pages in a sequence (poems in Творчество, letters, chapters) end with `<p class="continue neighbors"><a href="prev.html">Prev</a><a class="next" href="next.html">Next</a></p>`, written by hand in the body. When you remove, add or reorder a page, also fix the neighbour links on the pages before and after it. Also update the index page that lists it: `стихиразныхлет.html` (years as `h2.year`, poems in `ul.toc`), `pisma_main.html` for the letters, or `документы.html`. Letters and the case-file documents (the 1935 case listed on `1935.html`, the 1938 sections listed on `дело1938года.html`) also carry an «К оглавлению» link to their index between prev and next.
 
 The first image on a page should not be `loading="lazy"` and should have `fetchpriority="high"`. Later images stay lazy. Run `npm test` to catch broken or orphaned links.
 
