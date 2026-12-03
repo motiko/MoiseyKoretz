@@ -461,7 +461,6 @@ nav {
   display: flex;
   flex: 1;
   flex-wrap: nowrap;
-  justify-content: flex-end;
   gap: var(--space-md);
   min-width: 0;
   overflow-x: auto;
@@ -473,6 +472,11 @@ nav {
 }
 
 nav::-webkit-scrollbar { display: none; }
+
+/* The menu sits at the end of the header. An auto margin, not
+   justify-content: flex-end, so that if it ever overflows, its first
+   links can still be scrolled to rather than cut off. */
+nav a:first-child { margin-inline-start: auto; }
 
 nav a {
   padding-block: var(--tap-pad);
@@ -1204,8 +1208,9 @@ footer.colophon {
 
 footer.colophon p { margin: var(--space-2xs) 0; }
 
-@media (max-width: 800px) {
-  :root { --gutter: 1.25rem; }
+/* The header switches to two rows before the menu would run out of room
+   beside the brand and tools (the Russian menu needs about 930px). */
+@media (max-width: 960px) {
   header {
     flex-direction: row;
     align-items: center;
@@ -1238,7 +1243,7 @@ footer.colophon p { margin: var(--space-2xs) 0; }
   /* Right-to-left: the nav starts on the right, so the fades swap sides. */
   [dir="rtl"] nav { --fade-to: left; }
   nav::-webkit-scrollbar { display: none; }
-  nav a { margin: 0; white-space: nowrap; }
+  nav a, nav a:first-child { margin: 0; white-space: nowrap; }
   /* The brand and the tools share the top row, and the nav gets the
      full width of a second row. */
   header {
@@ -1254,6 +1259,10 @@ footer.colophon p { margin: var(--space-2xs) 0; }
   .tools { padding: 0; }
   .tools::before { display: none; }
   :root { --header-offset: 6rem; }
+}
+
+@media (max-width: 800px) {
+  :root { --gutter: 1.25rem; }
   main { padding: var(--space-md) var(--gutter) var(--space-xl); }
   .event { grid-template-columns: 1fr; gap: var(--space-3xs); }
 }
