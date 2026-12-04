@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "_site/pages/фотографии.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.424Z",
+        "reason": "Claude: the empty <img> is the lightbox dialog's viewer in base.njk; gallery.js sets its src when a photo is opened, and the dialog is closed until then"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "_site/en/pages/фотографии.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.437Z",
+        "reason": "Claude: the empty <img> is the lightbox dialog's viewer in base.njk; gallery.js sets its src when a photo is opened, and the dialog is closed until then"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "_site/he/pages/фотографии.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.450Z",
+        "reason": "Claude: the empty <img> is the lightbox dialog's viewer in base.njk; gallery.js sets its src when a photo is opened, and the dialog is closed until then"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "_site/index.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.462Z",
+        "reason": "Claude: home.css sets line-height 0.88-1.05 only on the display-size hero h1/h2 headings (deliberate display typography); body text uses --leading-body"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "_site/en/index.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.474Z",
+        "reason": "Claude: home.css sets line-height 0.88-1.05 only on the display-size hero h1/h2 headings (deliberate display typography); body text uses --leading-body"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "_site/he/index.html"
+        ],
+        "createdAt": "2026-12-03T21:40:12.486Z",
+        "reason": "Claude: home.css sets line-height 0.88-1.05 only on the display-size hero h1/h2 headings (deliberate display typography); body text uses --leading-body"
+      }
+    ]
+  }
+}
