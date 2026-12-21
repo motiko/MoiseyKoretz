@@ -1278,3 +1278,4 @@ footer.colophon p { margin: var(--space-2xs) 0; }
   header { position: static; }
   a { text-decoration: none; }
 }
+.gallery figcaption a { display: inline; text-decoration: underline; }
