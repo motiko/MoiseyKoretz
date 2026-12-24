@@ -5,6 +5,7 @@
     "ogLocale": "ru_RU",
     "name": "Моисей Абрамович Корец",
     "home": "Главная",
+    "contact": "Письма и поправки:",
     "sections": "Разделы",
     "language": "Язык",
     "gallery": {
@@ -26,6 +27,7 @@
     "ogLocale": "en_US",
     "name": "Moisey Abramovich Korets",
     "home": "Home",
+    "contact": "Letters and corrections:",
     "sections": "Sections",
     "language": "Language",
     "gallery": {
@@ -47,6 +49,7 @@
     "ogLocale": "he_IL",
     "name": "משה אברמוביץ׳ קורץ",
     "home": "ראשי",
+    "contact": "מכתבים ותיקונים:",
     "sections": "מדורים",
     "language": "שפה",
     "gallery": {
